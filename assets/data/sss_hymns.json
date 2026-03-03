@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1,
+    "number": 1,
+    "title": "All Hail the Power of Jesus' Name",
+    "titleHausa": "",
+    "content": "All hail the power of Jesus' name!\nLet angels prostrate fall;\nBring forth the royal diadem,\nAnd crown Him Lord of all.\n\nBring forth the royal diadem,\nAnd crown Him Lord of all.",
+    "contentHausa": "",
+    "crossReferenceId": 245,
+    "crossReferenceBook": "LW",
+    "crossReferenceNumber": 245,
+    "meter": "C.M.",
+    "composer": "Oliver Holden"
+  },
+  {
+    "id": 3,
+    "number": 319,
+    "title": "What a Friend We Have in Jesus",
+    "titleHausa": "",
+    "content": "What a Friend we have in Jesus,\nAll our sins and griefs to bear!\nWhat a privilege to carry\nEverything to God in prayer!\n\nO what peace we often forfeit,\nO what needless pain we bear,\nAll because we do not carry\nEverything to God in prayer!",
+    "contentHausa": "",
+    "crossReferenceId": 245,
+    "crossReferenceBook": "LW",
+    "crossReferenceNumber": 245,
+    "meter": "8.7.8.7.D.",
+    "composer": "Charles C. Converse"
+  }
+]
