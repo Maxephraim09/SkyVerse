@@ -37,7 +37,11 @@ class _MoreScreenState extends State<MoreScreen> {
               );
             },
           ),
+<<<<<<< HEAD
+
+=======
           
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
           const Divider(),
 
           // Settings Section
@@ -93,6 +97,48 @@ class _MoreScreenState extends State<MoreScreen> {
             },
           ),
 
+<<<<<<< HEAD
+          // Bible Language
+          Consumer<SettingsProvider>(
+            builder: (context, settings, child) {
+              return ListTile(
+                leading: const Icon(Icons.language),
+                title: const Text('Bible Language'),
+                subtitle: Text(
+                    settings.bibleLanguage == 'english' ? 'English' : 'Hausa'),
+                trailing: DropdownButton<String>(
+                  value: settings.bibleLanguage,
+                  items: const [
+                    DropdownMenuItem(
+                      value: 'english',
+                      child: Text('English'),
+                    ),
+                    DropdownMenuItem(
+                      value: 'hausa',
+                      child: Text('Hausa'),
+                    ),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) {
+                      settings.setBibleLanguage(value);
+                      if (value == 'hausa') {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                                'Hausa Bible coming soon! Currently showing English.'),
+                            duration: Duration(seconds: 3),
+                          ),
+                        );
+                      }
+                    }
+                  },
+                ),
+              );
+            },
+          ),
+
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
           const Divider(),
 
           // About Section
@@ -138,8 +184,12 @@ class _MoreScreenState extends State<MoreScreen> {
             subtitle: 'Leave a review',
             onTap: () async {
               final url = Uri.parse(
+<<<<<<< HEAD
+                  'https://play.google.com/store/apps/details?id=com.skyverse.app');
+=======
                 'https://play.google.com/store/apps/details?id=com.skyverse.app'
               );
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
               if (await canLaunchUrl(url)) {
                 await launchUrl(url);
               }
@@ -152,11 +202,19 @@ class _MoreScreenState extends State<MoreScreen> {
           _buildMenuItem(
             icon: Icons.email,
             title: 'Contact Us',
+<<<<<<< HEAD
+            subtitle: 'mgtechs09@gmail.com',
+            onTap: () async {
+              final email = Uri(
+                scheme: 'mailto',
+                path: 'mgtechs09@gmail.com',
+=======
             subtitle: 'support@skyverse.com',
             onTap: () async {
               final email = Uri(
                 scheme: 'mailto',
                 path: 'support@skyverse.com',
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
                 query: 'subject=SkyVerse App Support',
               );
               if (await canLaunchUrl(email)) {
@@ -165,6 +223,22 @@ class _MoreScreenState extends State<MoreScreen> {
             },
           ),
 
+<<<<<<< HEAD
+          // WhatsApp Contact
+          _buildMenuItem(
+            icon: Icons.message,
+            title: 'WhatsApp Support',
+            subtitle: '+2348161595906',
+            onTap: () async {
+              final whatsappUrl = Uri.parse('https://wa.me/2348161595906');
+              if (await canLaunchUrl(whatsappUrl)) {
+                await launchUrl(whatsappUrl);
+              }
+            },
+          ),
+
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
           // Privacy Policy
           _buildMenuItem(
             icon: Icons.privacy_tip,
@@ -257,6 +331,19 @@ class _MoreScreenState extends State<MoreScreen> {
                 'Version: 1.0.0',
                 style: TextStyle(color: Colors.grey[600]),
               ),
+<<<<<<< HEAD
+              const SizedBox(height: 8),
+              Text(
+                'Author: Maxwell Ephraim Halilu',
+                style: TextStyle(color: Colors.grey[600]),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Contact: mgtechs09@gmail.com',
+                style: TextStyle(color: Colors.grey[600]),
+              ),
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
             ],
           ),
           actions: [
@@ -269,4 +356,8 @@ class _MoreScreenState extends State<MoreScreen> {
       },
     );
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076

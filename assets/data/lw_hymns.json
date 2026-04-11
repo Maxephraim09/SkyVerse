@@ -11,5 +11,75 @@
     "crossReferenceNumber": 319,
     "meter": "8.7.8.7.D.",
     "composer": "Charles C. Converse"
+<<<<<<< HEAD
+  },
+  {
+    "id": 246,
+    "number": 1,
+    "title": "Na'am Ubangiji",
+    "titleHausa": "Na'am Ubangiji",
+    "content": "Na'am Ubangiji, ka nan\nMu gida cikin iyaka;\nKo ina mu tafi ba,\nKa kasua mana.",
+    "contentHausa": "Na'am Ubangiji, ka nan\nMu gida cikin iyaka;\nKo ina mu tafi ba,\nKa kasua mana.",
+    "crossReferenceId": 1,
+    "crossReferenceBook": "SSS",
+    "crossReferenceNumber": 1,
+    "meter": "8.8.8.8",
+    "composer": "Traditional Hausa"
+  },
+  {
+    "id": 247,
+    "number": 2,
+    "title": "Ubangiji Jiya",
+    "titleHausa": "Ubangiji Jiya",
+    "content": "Ubangiji jiya, yau da gida.\nSai ya ba mu kaya da rafi;\nMu taimaka shi, mu yi aiki,\nSai ya ba mu sharaf.",
+    "contentHausa": "Ubangiji jiya, yau da gida.\nSai ya ba mu kaya da rafi;\nMu taimaka shi, mu yi aiki,\nSai ya ba mu sharaf.",
+    "crossReferenceId": 2,
+    "crossReferenceBook": "SSS",
+    "crossReferenceNumber": 2,
+    "meter": "8.8.8.8",
+    "composer": "Traditional Hausa"
+  },
+  {
+    "id": 248,
+    "number": 3,
+    "title": "Ubangiji Barki Mai",
+    "titleHausa": "Ubangiji Barki Mai",
+    "content": "Ubangiji barki mai,\nKa ba mu ajali;\nKa ba mu gida da rafi,\nKa ba mu kauna da salama.",
+    "contentHausa": "Ubangiji barki mai,\nKa ba mu ajali;\nKa ba mu gida da rafi,\nKa ba mu kauna da salama.",
+    "crossReferenceId": 4,
+    "crossReferenceBook": "SSS",
+    "crossReferenceNumber": 4,
+    "meter": "8.8.8.8",
+    "composer": "Traditional Hausa"
+  },
+  {
+    "id": 249,
+    "number": 4,
+    "title": "Hannu Ubangiji",
+    "titleHausa": "Hannu Ubangiji",
+    "content": "Hannu Ubangiji yana tsaye,\nDa iko da karfi;\nKa tsabta mana daga sharar baje,\nKa ba mu amfani.",
+    "contentHausa": "Hannu Ubangiji yana tsaye,\nDa iko da karfi;\nKa tsabta mana daga sharar baje,\nKa ba mu amfani.",
+    "crossReferenceId": 5,
+    "crossReferenceBook": "SSS",
+    "crossReferenceNumber": 5,
+    "meter": "8.8.8.8",
+    "composer": "Traditional Hausa"
+  },
+  {
+    "id": 250,
+    "number": 5,
+    "title": "Sallamar Ubangiji",
+    "titleHausa": "Sallamar Ubangiji",
+    "content": "Sallamar Ubangiji, mu kiwo ya,\nZa mu fada shi wajen sarauta;\nMu roki wa shi ya ba mu salama,\nSai mu fada masa godiya.",
+    "contentHausa": "Sallamar Ubangiji, mu kiwo ya,\nZa mu fada shi wajen sarauta;\nMu roki wa shi ya ba mu salama,\nSai mu fada masa godiya.",
+    "crossReferenceId": 6,
+    "crossReferenceBook": "SSS",
+    "crossReferenceNumber": 6,
+    "meter": "8.8.8.8",
+    "composer": "Traditional Hausa"
   }
 ]
+=======
+  }
+]
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076

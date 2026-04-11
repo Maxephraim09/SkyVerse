@@ -1,6 +1,53 @@
 {
   "images" : [
     {
+<<<<<<< HEAD
+      "filename" : "LaunchImage.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "LaunchImageDark.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "LaunchImage@2x.png",
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "LaunchImageDark@2x.png",
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "filename" : "LaunchImage@3x.png",
+      "idiom" : "universal",
+      "scale" : "3x"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "LaunchImageDark@3x.png",
+      "idiom" : "universal",
+=======
       "idiom" : "universal",
       "filename" : "LaunchImage.png",
       "scale" : "1x"
@@ -13,11 +60,17 @@
     {
       "idiom" : "universal",
       "filename" : "LaunchImage@3x.png",
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
       "scale" : "3x"
     }
   ],
   "info" : {
+<<<<<<< HEAD
+    "author" : "xcode",
+    "version" : 1
+=======
     "version" : 1,
     "author" : "xcode"
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
   }
 }
