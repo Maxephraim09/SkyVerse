@@ -17,16 +17,20 @@ class DatabaseHelper {
   Future<Database> get database async {
     if (_database != null) return _database!;
     _database = await _initDatabase();
+<<<<<<< HEAD
 
     // Check if data needs to be loaded
     await _ensureDataLoaded(_database!);
 
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     return _database!;
   }
 
   Future<Database> _initDatabase() async {
     Directory documentsDirectory = await getApplicationDocumentsDirectory();
     String path = join(documentsDirectory.path, 'skyverse.db');
+<<<<<<< HEAD
 
     return await openDatabase(
       path,
@@ -42,6 +46,13 @@ class DatabaseHelper {
           );
         }
       },
+=======
+    
+    return await openDatabase(
+      path,
+      version: 1,
+      onCreate: _onCreate,
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
       onConfigure: (db) async {
         await db.execute('PRAGMA foreign_keys = ON');
       },
@@ -76,7 +87,10 @@ class DatabaseHelper {
         chapter INTEGER NOT NULL,
         verse INTEGER NOT NULL,
         text TEXT NOT NULL,
+<<<<<<< HEAD
         language TEXT NOT NULL DEFAULT 'english',
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
         isFavorite INTEGER DEFAULT 0
       )
     ''');
@@ -94,6 +108,7 @@ class DatabaseHelper {
     // Create indexes for better performance
     await db.execute('CREATE INDEX idx_hymns_book ON hymns(hymnBook)');
     await db.execute('CREATE INDEX idx_hymns_number ON hymns(number)');
+<<<<<<< HEAD
     await db.execute(
         'CREATE INDEX idx_bible_ref ON bible_verses(book, chapter, verse)');
     await db.execute('CREATE INDEX idx_bible_book ON bible_verses(book)');
@@ -102,10 +117,15 @@ class DatabaseHelper {
     await db
         .execute('CREATE INDEX idx_bible_favorite ON bible_verses(isFavorite)');
 
+=======
+    await db.execute('CREATE INDEX idx_bible_ref ON bible_verses(book, chapter, verse)');
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     // Load initial data
     await _loadInitialData(db);
   }
 
+<<<<<<< HEAD
   Future<void> _ensureDataLoaded(Database db) async {
     final hymnCount = Sqflite.firstIntValue(
             await db.rawQuery('SELECT COUNT(*) FROM hymns')) ??
@@ -159,6 +179,25 @@ class DatabaseHelper {
         final List<dynamic> sssHymns = json.decode(sssData);
         print('Parsed ${sssHymns.length} SSS hymns from JSON');
 
+=======
+  Future<void> _loadInitialData(Database db) async {
+    try {
+      // Check if data already exists
+      final count = Sqflite.firstIntValue(
+        await db.rawQuery('SELECT COUNT(*) FROM hymns')
+      ) ?? 0;
+      
+      if (count > 0) {
+        print('Data already loaded, skipping initial load');
+        return;
+      }
+
+      // Load SS&S hymns
+      try {
+        final sssData = await rootBundle.loadString('assets/data/sss_hymns.json');
+        final List<dynamic> sssHymns = json.decode(sssData);
+        
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
         final batch = db.batch();
         for (var hymn in sssHymns) {
           batch.insert('hymns', {
@@ -177,7 +216,11 @@ class DatabaseHelper {
           });
         }
         await batch.commit();
+<<<<<<< HEAD
         print('Committed ${sssHymns.length} SSS hymns to database');
+=======
+        print('Loaded ${sssHymns.length} SSS hymns');
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
       } catch (e) {
         print('Error loading SSS hymns: $e');
       }
@@ -186,8 +229,12 @@ class DatabaseHelper {
       try {
         final lwData = await rootBundle.loadString('assets/data/lw_hymns.json');
         final List<dynamic> lwHymns = json.decode(lwData);
+<<<<<<< HEAD
         print('Parsed ${lwHymns.length} LW hymns from JSON');
 
+=======
+        
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
         final batch = db.batch();
         for (var hymn in lwHymns) {
           batch.insert('hymns', {
@@ -206,11 +253,16 @@ class DatabaseHelper {
           });
         }
         await batch.commit();
+<<<<<<< HEAD
         print('Committed ${lwHymns.length} LW hymns to database');
+=======
+        print('Loaded ${lwHymns.length} LW hymns');
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
       } catch (e) {
         print('Error loading LW hymns: $e');
       }
 
+<<<<<<< HEAD
       // Load English Bible verses
       try {
         final bibleData = await rootBundle.loadString('assets/data/bible.json');
@@ -226,6 +278,19 @@ class DatabaseHelper {
               ? i + batchSize
               : bibleVerses.length;
 
+=======
+      // Load Bible verses
+      try {
+        final bibleData = await rootBundle.loadString('assets/data/bible.json');
+        final List<dynamic> bibleVerses = json.decode(bibleData);
+        
+        // Insert in batches for better performance
+        const batchSize = 500;
+        for (var i = 0; i < bibleVerses.length; i += batchSize) {
+          final batch = db.batch();
+          final end = (i + batchSize < bibleVerses.length) ? i + batchSize : bibleVerses.length;
+          
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
           for (var j = i; j < end; j++) {
             final verse = bibleVerses[j];
             batch.insert('bible_verses', {
@@ -234,6 +299,7 @@ class DatabaseHelper {
               'chapter': verse['chapter'] as int,
               'verse': verse['verse'] as int,
               'text': verse['text'] as String,
+<<<<<<< HEAD
               'language': 'english',
             });
           }
@@ -280,6 +346,16 @@ class DatabaseHelper {
         print('✓ Loaded ${hausaVerses.length} Hausa Bible verses successfully');
       } catch (e) {
         print('Error loading Hausa Bible verses: $e');
+=======
+            });
+          }
+          
+          await batch.commit();
+        }
+        print('Loaded ${bibleVerses.length} Bible verses');
+      } catch (e) {
+        print('Error loading Bible verses: $e');
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
       }
     } catch (e) {
       print('Error loading initial data: $e');
@@ -295,7 +371,11 @@ class DatabaseHelper {
       whereArgs: [hymnBook],
       orderBy: 'number ASC',
     );
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     return maps.map((map) => Hymn.fromMap(map)).toList();
   }
 
@@ -306,7 +386,11 @@ class DatabaseHelper {
       where: 'id = ?',
       whereArgs: [id],
     );
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     if (maps.isNotEmpty) {
       return Hymn.fromMap(maps.first);
     }
@@ -320,7 +404,11 @@ class DatabaseHelper {
       where: 'number = ? AND hymnBook = ?',
       whereArgs: [number, hymnBook],
     );
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     if (maps.isNotEmpty) {
       return Hymn.fromMap(maps.first);
     }
@@ -328,6 +416,7 @@ class DatabaseHelper {
   }
 
   // Bible operations
+<<<<<<< HEAD
   Future<List<BibleVerse>> getBibleVerses(
     String book,
     int chapter, {
@@ -357,6 +446,28 @@ class DatabaseHelper {
       whereArgs: [book, chapter, verse, language],
     );
 
+=======
+  Future<List<BibleVerse>> getBibleVerses(String book, int chapter) async {
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db.query(
+      'bible_verses',
+      where: 'book = ? AND chapter = ?',
+      whereArgs: [book, chapter],
+      orderBy: 'verse ASC',
+    );
+    
+    return maps.map((map) => BibleVerse.fromMap(map)).toList();
+  }
+
+  Future<BibleVerse?> getBibleVerse(String book, int chapter, int verse) async {
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db.query(
+      'bible_verses',
+      where: 'book = ? AND chapter = ? AND verse = ?',
+      whereArgs: [book, chapter, verse],
+    );
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     if (maps.isNotEmpty) {
       return BibleVerse.fromMap(maps.first);
     }
@@ -365,8 +476,14 @@ class DatabaseHelper {
 
   Future<List<String>> getAllBibleBooks() async {
     final db = await database;
+<<<<<<< HEAD
     final result = await db
         .rawQuery('SELECT DISTINCT book FROM bible_verses ORDER BY book');
+=======
+    final result = await db.rawQuery(
+      'SELECT DISTINCT book FROM bible_verses ORDER BY book'
+    );
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     return result.map((row) => row['book'] as String).toList();
   }
 
@@ -379,6 +496,7 @@ class DatabaseHelper {
     return (result.first['max_chapter'] as int?) ?? 1;
   }
 
+<<<<<<< HEAD
   Future<List<BibleVerse>> getBibleVersesByBook(
     String book, {
     String language = 'english',
@@ -415,6 +533,8 @@ class DatabaseHelper {
     }
   }
 
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
   // Search operations
   Future<List<Hymn>> searchHymns(String query) async {
     final db = await database;
@@ -425,6 +545,7 @@ class DatabaseHelper {
       orderBy: 'number ASC',
       limit: 50,
     );
+<<<<<<< HEAD
 
     return maps.map((map) => Hymn.fromMap(map)).toList();
   }
@@ -442,24 +563,52 @@ class DatabaseHelper {
       limit: 50,
     );
 
+=======
+    
+    return maps.map((map) => Hymn.fromMap(map)).toList();
+  }
+
+  Future<List<BibleVerse>> searchBible(String query) async {
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db.query(
+      'bible_verses',
+      where: 'text LIKE ?',
+      whereArgs: ['%$query%'],
+      orderBy: 'book, chapter, verse',
+      limit: 50,
+    );
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     return maps.map((map) => BibleVerse.fromMap(map)).toList();
   }
 
   Future<List<dynamic>> searchAll(String query) async {
     final hymns = await searchHymns(query);
     final bibleVerses = await searchBible(query);
+<<<<<<< HEAD
 
     final results = <dynamic>[];
     results.addAll(hymns);
     results.addAll(bibleVerses);
 
+=======
+    
+    final results = <dynamic>[];
+    results.addAll(hymns);
+    results.addAll(bibleVerses);
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     return results;
   }
 
   // Favorite operations
   Future<void> toggleFavorite(String itemType, int itemId) async {
     final db = await database;
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     if (itemType == 'hymn') {
       // Get current favorite status
       final hymn = await db.query(
@@ -467,18 +616,30 @@ class DatabaseHelper {
         where: 'id = ?',
         whereArgs: [itemId],
       );
+<<<<<<< HEAD
 
       if (hymn.isNotEmpty) {
         final currentValue = hymn.first['isFavorite'] as int;
         final newValue = currentValue == 1 ? 0 : 1;
 
+=======
+      
+      if (hymn.isNotEmpty) {
+        final currentValue = hymn.first['isFavorite'] as int;
+        final newValue = currentValue == 1 ? 0 : 1;
+        
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
         await db.update(
           'hymns',
           {'isFavorite': newValue},
           where: 'id = ?',
           whereArgs: [itemId],
         );
+<<<<<<< HEAD
 
+=======
+        
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
         // Update favorites table
         if (newValue == 1) {
           await db.insert('favorites', {
@@ -501,18 +662,30 @@ class DatabaseHelper {
         where: 'id = ?',
         whereArgs: [itemId],
       );
+<<<<<<< HEAD
 
       if (verse.isNotEmpty) {
         final currentValue = verse.first['isFavorite'] as int;
         final newValue = currentValue == 1 ? 0 : 1;
 
+=======
+      
+      if (verse.isNotEmpty) {
+        final currentValue = verse.first['isFavorite'] as int;
+        final newValue = currentValue == 1 ? 0 : 1;
+        
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
         await db.update(
           'bible_verses',
           {'isFavorite': newValue},
           where: 'id = ?',
           whereArgs: [itemId],
         );
+<<<<<<< HEAD
 
+=======
+        
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
         // Update favorites table
         if (newValue == 1) {
           await db.insert('favorites', {
@@ -534,7 +707,11 @@ class DatabaseHelper {
   Future<List<dynamic>> getAllFavorites() async {
     final db = await database;
     final favorites = <dynamic>[];
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     // Get favorite hymns
     final hymnFavorites = await db.query(
       'hymns',
@@ -542,9 +719,15 @@ class DatabaseHelper {
       whereArgs: [1],
       orderBy: 'number ASC',
     );
+<<<<<<< HEAD
 
     favorites.addAll(hymnFavorites.map((map) => Hymn.fromMap(map)));
 
+=======
+    
+    favorites.addAll(hymnFavorites.map((map) => Hymn.fromMap(map)));
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     // Get favorite Bible verses
     final bibleFavorites = await db.query(
       'bible_verses',
@@ -552,15 +735,25 @@ class DatabaseHelper {
       whereArgs: [1],
       orderBy: 'book, chapter, verse',
     );
+<<<<<<< HEAD
 
     favorites.addAll(bibleFavorites.map((map) => BibleVerse.fromMap(map)));
 
+=======
+    
+    favorites.addAll(bibleFavorites.map((map) => BibleVerse.fromMap(map)));
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     return favorites;
   }
 
   Future<void> removeFavorite(String itemType, int itemId) async {
     final db = await database;
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     if (itemType == 'hymn') {
       await db.update(
         'hymns',
@@ -576,7 +769,11 @@ class DatabaseHelper {
         whereArgs: [itemId],
       );
     }
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     await db.delete(
       'favorites',
       where: 'itemType = ? AND itemId = ?',
@@ -586,7 +783,11 @@ class DatabaseHelper {
 
   Future<bool> checkFavorite(String itemType, int itemId) async {
     final db = await database;
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     if (itemType == 'hymn') {
       final result = await db.query(
         'hymns',
@@ -604,12 +805,17 @@ class DatabaseHelper {
       );
       return result.isNotEmpty && (result.first['isFavorite'] as int) == 1;
     }
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     return false;
   }
 
   Future<int> getFavoriteCount(String itemType) async {
     final db = await database;
+<<<<<<< HEAD
 
     if (itemType == 'hymn') {
       final result = await db
@@ -621,10 +827,26 @@ class DatabaseHelper {
       return Sqflite.firstIntValue(result) ?? 0;
     }
 
+=======
+    
+    if (itemType == 'hymn') {
+      final result = await db.rawQuery(
+        'SELECT COUNT(*) as count FROM hymns WHERE isFavorite = 1'
+      );
+      return Sqflite.firstIntValue(result) ?? 0;
+    } else if (itemType == 'bible') {
+      final result = await db.rawQuery(
+        'SELECT COUNT(*) as count FROM bible_verses WHERE isFavorite = 1'
+      );
+      return Sqflite.firstIntValue(result) ?? 0;
+    }
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     return 0;
   }
 
   // Navigation operations
+<<<<<<< HEAD
   Future<Hymn?> getAdjacentHymn(
       int currentId, String hymnBook, int direction) async {
     final db = await database;
@@ -633,6 +855,15 @@ class DatabaseHelper {
     final current = await getHymnById(currentId);
     if (current == null) return null;
 
+=======
+  Future<Hymn?> getAdjacentHymn(int currentId, String hymnBook, int direction) async {
+    final db = await database;
+    
+    // Get current hymn to know its number
+    final current = await getHymnById(currentId);
+    if (current == null) return null;
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     final List<Map<String, dynamic>> maps = await db.query(
       'hymns',
       where: 'hymnBook = ? AND number ${direction > 0 ? '>' : '<'} ?',
@@ -640,11 +871,19 @@ class DatabaseHelper {
       orderBy: 'number ${direction > 0 ? 'ASC' : 'DESC'}',
       limit: 1,
     );
+<<<<<<< HEAD
 
     if (maps.isNotEmpty) {
       return Hymn.fromMap(maps.first);
     }
 
+=======
+    
+    if (maps.isNotEmpty) {
+      return Hymn.fromMap(maps.first);
+    }
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     return null;
   }
 
@@ -657,7 +896,11 @@ class DatabaseHelper {
       orderBy: 'number ASC',
       limit: 1,
     );
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     if (maps.isNotEmpty) {
       return Hymn.fromMap(maps.first);
     }
@@ -673,7 +916,11 @@ class DatabaseHelper {
       orderBy: 'number DESC',
       limit: 1,
     );
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     if (maps.isNotEmpty) {
       return Hymn.fromMap(maps.first);
     }
@@ -692,8 +939,14 @@ class DatabaseHelper {
 
   Future<int> getBibleVerseCount() async {
     final db = await database;
+<<<<<<< HEAD
     final result =
         await db.rawQuery('SELECT COUNT(*) as count FROM bible_verses');
+=======
+    final result = await db.rawQuery(
+      'SELECT COUNT(*) as count FROM bible_verses'
+    );
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     return Sqflite.firstIntValue(result) ?? 0;
   }
 
@@ -705,12 +958,17 @@ class DatabaseHelper {
   }
 
   Future<void> resetDatabase() async {
+<<<<<<< HEAD
     final db = await database;
     await db.delete('favorites');
     await db.delete('bible_verses');
     await db.delete('hymns');
     await _loadInitialData(db);
     print('Database reset and reloaded');
+=======
+    await clearAllData();
+    await _onCreate(await database, 1);
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
   }
 
   // Get database statistics
@@ -718,9 +976,14 @@ class DatabaseHelper {
     final hymnCountSSS = await getHymnCount('SSS');
     final hymnCountLW = await getHymnCount('LW');
     final bibleCount = await getBibleVerseCount();
+<<<<<<< HEAD
     final favoriteCount =
         await getFavoriteCount('hymn') + await getFavoriteCount('bible');
 
+=======
+    final favoriteCount = await getFavoriteCount('hymn') + await getFavoriteCount('bible');
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     return {
       'sss_hymns': hymnCountSSS,
       'lw_hymns': hymnCountLW,
@@ -729,4 +992,8 @@ class DatabaseHelper {
       'favorites': favoriteCount,
     };
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076

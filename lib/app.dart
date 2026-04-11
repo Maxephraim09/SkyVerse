@@ -3,7 +3,10 @@ import 'package:provider/provider.dart';
 import 'providers/settings_provider.dart';
 import 'providers/favorites_provider.dart';
 import 'providers/hymn_provider.dart';
+<<<<<<< HEAD
 import 'providers/bible_provider.dart';
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
 import 'screens/home_screen.dart';
 import 'screens/bible_screen.dart';
 import 'screens/search_screen.dart';
@@ -24,11 +27,14 @@ class SkyVerseApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => SettingsProvider()),
         ChangeNotifierProvider(create: (_) => FavoritesProvider()),
         ChangeNotifierProvider(create: (_) => HymnProvider()),
+<<<<<<< HEAD
         ChangeNotifierProvider(
           create: (context) => BibleProvider(
             Provider.of<SettingsProvider>(context, listen: false),
           ),
         ),
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
       ],
       child: Consumer<SettingsProvider>(
         builder: (context, settings, child) {
@@ -73,7 +79,11 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
+<<<<<<< HEAD
 
+=======
+  
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
   late final List<Widget> _screens;
 
   @override
@@ -85,7 +95,11 @@ class _MainScreenState extends State<MainScreen> {
       SearchScreen(),
       MoreScreen(),
     ];
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     // Initialize providers
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initializeData();
@@ -96,12 +110,20 @@ class _MainScreenState extends State<MainScreen> {
     // Load hymns
     final hymnProvider = Provider.of<HymnProvider>(context, listen: false);
     await hymnProvider.loadHymns();
+<<<<<<< HEAD
 
     // Load favorites
     final favoritesProvider =
         Provider.of<FavoritesProvider>(context, listen: false);
     await favoritesProvider.loadFavorites();
 
+=======
+    
+    // Load favorites
+    final favoritesProvider = Provider.of<FavoritesProvider>(context, listen: false);
+    await favoritesProvider.loadFavorites();
+    
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     // Check for last opened hymn
     final settings = Provider.of<SettingsProvider>(context, listen: false);
     if (settings.lastOpenedHymnId != 0) {
@@ -115,7 +137,13 @@ class _MainScreenState extends State<MainScreen> {
       builder: (context) {
         return AlertDialog(
           title: const Text('Welcome Back!'),
+<<<<<<< HEAD
           content: Text('Continue reading "${settings.lastOpenedHymn}"?'),
+=======
+          content: Text(
+            'Continue reading "${settings.lastOpenedHymn}"?'
+          ),
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
@@ -125,10 +153,16 @@ class _MainScreenState extends State<MainScreen> {
               onPressed: () async {
                 Navigator.pop(context);
                 // Load and navigate to last opened hymn
+<<<<<<< HEAD
                 final hymnProvider =
                     Provider.of<HymnProvider>(context, listen: false);
                 await hymnProvider.loadHymnById(settings.lastOpenedHymnId);
 
+=======
+                final hymnProvider = Provider.of<HymnProvider>(context, listen: false);
+                await hymnProvider.loadHymnById(settings.lastOpenedHymnId);
+                
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
                 if (hymnProvider.currentHymn != null && mounted) {
                   Navigator.push(
                     context,
@@ -180,4 +214,8 @@ class _MainScreenState extends State<MainScreen> {
       ),
     );
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076

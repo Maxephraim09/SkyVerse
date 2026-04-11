@@ -37,7 +37,11 @@ class _MoreScreenState extends State<MoreScreen> {
               );
             },
           ),
+<<<<<<< HEAD
 
+=======
+          
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
           const Divider(),
 
           // Settings Section
@@ -93,6 +97,7 @@ class _MoreScreenState extends State<MoreScreen> {
             },
           ),
 
+<<<<<<< HEAD
           // Bible Language
           Consumer<SettingsProvider>(
             builder: (context, settings, child) {
@@ -132,6 +137,8 @@ class _MoreScreenState extends State<MoreScreen> {
             },
           ),
 
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
           const Divider(),
 
           // About Section
@@ -177,7 +184,12 @@ class _MoreScreenState extends State<MoreScreen> {
             subtitle: 'Leave a review',
             onTap: () async {
               final url = Uri.parse(
+<<<<<<< HEAD
                   'https://play.google.com/store/apps/details?id=com.skyverse.app');
+=======
+                'https://play.google.com/store/apps/details?id=com.skyverse.app'
+              );
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
               if (await canLaunchUrl(url)) {
                 await launchUrl(url);
               }
@@ -190,11 +202,19 @@ class _MoreScreenState extends State<MoreScreen> {
           _buildMenuItem(
             icon: Icons.email,
             title: 'Contact Us',
+<<<<<<< HEAD
             subtitle: 'mgtechs09@gmail.com',
             onTap: () async {
               final email = Uri(
                 scheme: 'mailto',
                 path: 'mgtechs09@gmail.com',
+=======
+            subtitle: 'support@skyverse.com',
+            onTap: () async {
+              final email = Uri(
+                scheme: 'mailto',
+                path: 'support@skyverse.com',
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
                 query: 'subject=SkyVerse App Support',
               );
               if (await canLaunchUrl(email)) {
@@ -203,6 +223,7 @@ class _MoreScreenState extends State<MoreScreen> {
             },
           ),
 
+<<<<<<< HEAD
           // WhatsApp Contact
           _buildMenuItem(
             icon: Icons.message,
@@ -216,6 +237,8 @@ class _MoreScreenState extends State<MoreScreen> {
             },
           ),
 
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
           // Privacy Policy
           _buildMenuItem(
             icon: Icons.privacy_tip,
@@ -308,6 +331,7 @@ class _MoreScreenState extends State<MoreScreen> {
                 'Version: 1.0.0',
                 style: TextStyle(color: Colors.grey[600]),
               ),
+<<<<<<< HEAD
               const SizedBox(height: 8),
               Text(
                 'Author: Maxwell Ephraim Halilu',
@@ -318,6 +342,8 @@ class _MoreScreenState extends State<MoreScreen> {
                 'Contact: mgtechs09@gmail.com',
                 style: TextStyle(color: Colors.grey[600]),
               ),
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
             ],
           ),
           actions: [
@@ -330,4 +356,8 @@ class _MoreScreenState extends State<MoreScreen> {
       },
     );
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076

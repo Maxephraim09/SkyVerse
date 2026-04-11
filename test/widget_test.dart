@@ -8,12 +8,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+<<<<<<< HEAD
 import 'package:skyverse/app.dart';
+=======
+import 'package:skyverse/main.dart';
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
 
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
+<<<<<<< HEAD
     await tester.pumpWidget(const SkyVerseApp());
+=======
+    await tester.pumpWidget(const MyApp());
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
 
     // Verify that our counter starts at 0.
     expect(find.text('0'), findsOneWidget);

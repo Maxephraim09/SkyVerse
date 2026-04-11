@@ -31,8 +31,11 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^3.0.1
+<<<<<<< HEAD
   flutter_launcher_icons: ^0.13.1
   flutter_native_splash: ^2.4.0
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
 
 flutter:
   uses-material-design: true
@@ -41,9 +44,12 @@ flutter:
     - assets/data/sss_hymns.json
     - assets/data/lw_hymns.json
     - assets/data/bible.json
+<<<<<<< HEAD
     - assets/data/hausa_bible.json
     - assets/data/eng-bible-dataset/generated_data/nabre.json
     - assets/logo.png
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
   
   # Fonts section - commented out until you download the font files
   # fonts:

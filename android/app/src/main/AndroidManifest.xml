@@ -2,7 +2,11 @@
     <application
         android:label="skyverse"
         android:name="${applicationName}"
+<<<<<<< HEAD
         android:icon="@mipmap/launcher_icon">
+=======
+        android:icon="@mipmap/ic_launcher">
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
         <activity
             android:name=".MainActivity"
             android:exported="true"

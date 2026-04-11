@@ -11,6 +11,7 @@
     "crossReferenceNumber": 319,
     "meter": "8.7.8.7.D.",
     "composer": "Charles C. Converse"
+<<<<<<< HEAD
   },
   {
     "id": 246,
@@ -78,3 +79,7 @@
     "composer": "Traditional Hausa"
   }
 ]
+=======
+  }
+]
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076

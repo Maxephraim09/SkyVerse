@@ -4,6 +4,7 @@
     "book": "Genesis",
     "chapter": 1,
     "verse": 1,
+<<<<<<< HEAD
     "text": "Preamble. The Creation of the World Chapter 1 - The Story of Creation. In the beginning, when God created the heavens and the earth—"
   },
   {
@@ -245635,5 +245636,15 @@
     "chapter": 22,
     "verse": 21,
     "text": "The grace of the Lord Jesus be with all."
+=======
+    "text": "In the beginning God created the heavens and the earth."
+  },
+  {
+    "id": 26182,
+    "book": "John",
+    "chapter": 3,
+    "verse": 16,
+    "text": "For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
   }
 ]

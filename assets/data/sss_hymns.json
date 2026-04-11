@@ -4,7 +4,11 @@
     "number": 1,
     "title": "All Hail the Power of Jesus' Name",
     "titleHausa": "",
+<<<<<<< HEAD
     "content": "All hail the power of Jesus' name!\nLet angels prostrate fall;\nBring forth the royal diadem,\nAnd crown Him Lord of all.\n\nBring forth the royal diadem,\nAnd crown Him Lord of all.\n\nYe chosen seed of Israel's race,\nYe ransomed from the fall,\nHail Him who saves you by His grace,\nAnd crown Him Lord of all.\n\nLet every kindred, every tribe,\nOn this terrestrial ball,\nTo Him all majesty ascribe,\nAnd crown Him Lord of all.\n\nOh, that with yonder sacred throng\nWe at His feet may fall!\nWe'll join the everlasting song,\nAnd crown Him Lord of all.",
+=======
+    "content": "All hail the power of Jesus' name!\nLet angels prostrate fall;\nBring forth the royal diadem,\nAnd crown Him Lord of all.\n\nBring forth the royal diadem,\nAnd crown Him Lord of all.",
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     "contentHausa": "",
     "crossReferenceId": 245,
     "crossReferenceBook": "LW",
@@ -13,6 +17,7 @@
     "composer": "Oliver Holden"
   },
   {
+<<<<<<< HEAD
     "id": 2,
     "number": 90,
     "title": "At the Cross There's Room",
@@ -26,17 +31,24 @@
     "composer": "Robert Lowry"
   },
   {
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     "id": 3,
     "number": 319,
     "title": "What a Friend We Have in Jesus",
     "titleHausa": "",
+<<<<<<< HEAD
     "content": "What a Friend we have in Jesus,\nAll our sins and griefs to bear!\nWhat a privilege to carry\nEverything to God in prayer!\n\nO what peace we often forfeit,\nO what needless pain we bear,\nAll because we do not carry\nEverything to God in prayer!\n\nHave we trials and temptations?\nIs there trouble anywhere?\nWe should never be discouraged;\nTake it to the Lord in prayer.\n\nCan we find a friend so faithful\nWho will all our sorrows share?\nJesus knows our every weakness;\nTake it to the Lord in prayer.\n\nAre we weak and heavy-laden,\nCumbered with a load of care?\nPrecious Saviour, still our refuge—\nTake it to the Lord in prayer.\n\nDo thy friends despise, forsake thee?\nTake it to the Lord in prayer;\nIn His arms He'll take and shield thee;\nThou wilt find a solace there.",
+=======
+    "content": "What a Friend we have in Jesus,\nAll our sins and griefs to bear!\nWhat a privilege to carry\nEverything to God in prayer!\n\nO what peace we often forfeit,\nO what needless pain we bear,\nAll because we do not carry\nEverything to God in prayer!",
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
     "contentHausa": "",
     "crossReferenceId": 245,
     "crossReferenceBook": "LW",
     "crossReferenceNumber": 245,
     "meter": "8.7.8.7.D.",
     "composer": "Charles C. Converse"
+<<<<<<< HEAD
   },
   {
     "id": 4,
@@ -328,5 +340,7 @@
     "crossReferenceNumber": null,
     "meter": "",
     "composer": "Fanny J. Crosby, 1873"
+=======
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
   }
 ]

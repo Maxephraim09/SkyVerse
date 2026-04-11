@@ -3,12 +3,22 @@ import 'package:provider/provider.dart';
 import '../database/database_helper.dart';
 import '../models/hymn_model.dart';
 import '../models/bible_verse_model.dart';
+<<<<<<< HEAD
 import '../providers/settings_provider.dart';
 import '../screens/hymn_detail_screen.dart';
 
 class SearchScreen extends StatefulWidget {
   final String? initialQuery;
 
+=======
+import '../providers/hymn_provider.dart';
+import '../screens/hymn_detail_screen.dart';
+import '../widgets/loading_shimmer.dart';
+
+class SearchScreen extends StatefulWidget {
+  final String? initialQuery;
+  
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
   const SearchScreen({super.key, this.initialQuery});
 
   @override
@@ -18,7 +28,11 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   final TextEditingController _searchController = TextEditingController();
   final DatabaseHelper _dbHelper = DatabaseHelper();
+<<<<<<< HEAD
 
+=======
+  
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
   List<Hymn> _hymnResults = [];
   List<BibleVerse> _bibleResults = [];
   bool _isSearching = false;
@@ -372,6 +386,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
     try {
       final hymnResults = await _dbHelper.searchHymns(query);
+<<<<<<< HEAD
 
       // Get Bible language from settings
       final settings = Provider.of<SettingsProvider>(context, listen: false);
@@ -379,6 +394,9 @@ class _SearchScreenState extends State<SearchScreen> {
 
       final bibleResults =
           await _dbHelper.searchBible(query, language: bibleLanguage);
+=======
+      final bibleResults = await _dbHelper.searchBible(query);
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
 
       setState(() {
         _hymnResults = hymnResults;
@@ -389,7 +407,11 @@ class _SearchScreenState extends State<SearchScreen> {
       setState(() {
         _isSearching = false;
       });
+<<<<<<< HEAD
 
+=======
+      
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -406,4 +428,8 @@ class _SearchScreenState extends State<SearchScreen> {
     _searchController.dispose();
     super.dispose();
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> c917002ae12af7f2e911fcd40fe4129349ed6076
